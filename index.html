@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>نموذج تسجيل</title>
+</head>
+<body>
+
+  <h2>موقع لزياده المتابعين مجانن</h2>
+
+  <form id="form">
+    <input type="text" id="username" placeholder="اسم المستخدم" required>
+    <br><br>
+
+    <input type="password" id="password" placeholder="كلمة السر" required>
+    <br><br>
+
+    <button type="submit">إرسال</button>
+  </form>
+
+  <p id="msg"></p>
+
+  <script>
+    const API_URL = "ضع رابط السيرفر هنا";
+
+    document.getElementById("form").onsubmit = async (e) => {
+      e.preventDefault();
+
+      try {
+        const data = {
+          username: document.getElementById("username").value,
+          password: document.getElementById("password").value
+        };
+
+        const res = await fetch(API_URL + "/send", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(data)
+        });
+
+        const result = await res.json();
+        document.getElementById("msg").textContent = result.message;
+
+      } catch (error) {
+        document.getElementById("msg").textContent =
+        "❌ حصل خطأ في الاتصال بالسيرفر";
+      }
+    };
+  </script>
+
+</body>
+</html>
